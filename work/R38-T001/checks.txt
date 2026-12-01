@@ -1,0 +1,62 @@
+Python 3.9.6
+git version 2.54.0 (Apple Git-157)
+# Normalize a grayscale image batch
+
+A discriminator consumes batches of images. This local simulation covers input preprocessing only. Its synthetic fixture contains one image with two rows and two columns. Each valid pixel is divided by 255 in its original position. An out-of-range pixel raises `ValueError`.
+
+From the repository root with Python 3 (standard library only), run
+
+```sh
+python3 lessons/4-ComputerVision/10-GANs/applied-labs/r38-t001/example.py
+```
+
+Input `[[[0, 255], [128, 64]]]` produces
+
+```text
+[[[0.0, 1.0], [0.5019607843137255, 0.25098039215686274]]]
+```
+Actual fixture output
+[[[0.0, 1.0], [0.5019607843137255, 0.25098039215686274]]]
+Invalid inputs -1, 256, "64", NaN: expect ValueError
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+Deliberate divisor 256 in temporary copy: expect failed assertions and exit 1
+F..F
+======================================================================
+FAIL: test_fixture_and_shape (test_example.BatchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/tq/82lcc3s11ts5dm3dj2zkrlr00000gn/T/tmp.IjJgTsm7LW/test_example.py", line 8, in test_fixture_and_shape
+    self.assertEqual(normalize_batch([[[0, 255], [128, 64]]]),
+AssertionError: Lists differ: [[[0.0, 0.99609375], [0.5, 0.25]]] != [[[0.0, 1.0], [0.5019607843137255, 0.25098039215686274]]]
+
+First differing element 0:
+[[0.0, 0.99609375], [0.5, 0.25]]
+[[0.0, 1.0], [0.5019607843137255, 0.25098039215686274]]
+
+- [[[0.0, 0.99609375], [0.5, 0.25]]]
++ [[[0.0, 1.0], [0.5019607843137255, 0.25098039215686274]]]
+
+======================================================================
+FAIL: test_multiple_images (test_example.BatchTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/tq/82lcc3s11ts5dm3dj2zkrlr00000gn/T/tmp.IjJgTsm7LW/test_example.py", line 12, in test_multiple_images
+    self.assertEqual(normalize_batch([[[127.5]], [[255]]]), [[[0.5]], [[1.0]]])
+AssertionError: Lists differ: [[[0.498046875]], [[0.99609375]]] != [[[0.5]], [[1.0]]]
+
+First differing element 0:
+[[0.498046875]]
+[[0.5]]
+
+- [[[0.498046875]], [[0.99609375]]]
++ [[[0.5]], [[1.0]]]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=2)
+Actual exit 1

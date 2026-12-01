@@ -47,6 +47,10 @@ The training happens in two stages:
 
 During this process, both the generator and the discriminator losses are not going down significantly. In the ideal situation, they should oscillate, corresponding to both networks improving their performance.
 
+### Local batch preprocessing
+
+The [grayscale batch lab](applied-labs/r38-t001/README.md) simulates the input preprocessing step using Python 3 and its standard library. From the repository root, run `python3 lessons/4-ComputerVision/10-GANs/applied-labs/r38-t001/example.py`. The synthetic fixture `[[[0, 255], [128, 64]]]` prints `[[[0.0, 1.0], [0.5019607843137255, 0.25098039215686274]]]`. This checks pixel scaling and spatial layout before any model training.
+
 ## ✍️ Exercises: GANs
 
 * [GAN Notebook in TensorFlow/Keras](GANTF.ipynb)
